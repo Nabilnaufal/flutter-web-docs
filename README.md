@@ -1,38 +1,38 @@
 # Dart & Flutter Beginner Docs
 
-Dokumentasi belajar Dart dan Flutter dengan **67 modul**, dari Beginner Track (Dart, Flutter, HTTP/API, GetX) hingga Intermediate Track (responsive layout dan animasi) dan Advanced Track (Firebase serta Supabase). Situs ini memakai **VitePress**.
+Learning documentation for Dart and Flutter with **67 modules**, from the Beginner Track (Dart, Flutter, HTTP/API, GetX) through the Intermediate Track (responsive layout and animation) to the Advanced Track (Firebase and Supabase). The site uses **VitePress**.
 
-## Menjalankan lokal
+## Running locally
 
 ```bash
 npm install
 npm run docs:dev
 ```
 
-VitePress akan membuka server lokal dan memperbarui halaman ketika source Markdown berubah.
+VitePress starts a local server and updates pages as the Markdown source changes.
 
-## Build produksi
+## Production build
 
 ```bash
 npm run docs:build
 npm run docs:preview
 ```
 
-Source VitePress berada di `site/`; hasil build statis berada di `docs/`.
+The VitePress source lives in `site/`; the static build output lives in `docs/`.
 
-## Deploy manual ke GitHub Pages
+## Manual deploy to GitHub Pages
 
-Dokumentasi dideploy secara manual dari komputer lokal dan semuanya berada di branch `main`. Folder `site/` menyimpan source VitePress, sedangkan folder `docs/` menyimpan HTML siap tampil.
+The documentation is deployed manually from a local machine, and everything lives on the `main` branch. The `site/` folder holds the VitePress source, while the `docs/` folder holds ready-to-serve HTML.
 
-Satu kali saja, buka **GitHub → repository → Settings → Pages**, pilih **Deploy from a branch**, lalu pilih branch `main` dan folder `/docs`.
+Do this once: open **GitHub → repository → Settings → Pages**, choose **Deploy from a branch**, then select the `main` branch and the `/docs` folder.
 
-Setiap ada perubahan materi:
+Whenever the material changes:
 
 ```bash
 npm run docs:deploy
 ```
 
-Perintah tersebut membuat build dengan base URL `/flutter-web-docs/` ke folder `docs/`. Setelah itu commit dan push perubahan source serta hasil build seperti biasa:
+That command builds with the `/flutter-web-docs/` base URL into the `docs/` folder. After that, commit and push the source changes and the build output as usual:
 
 ```bash
 git add site docs
@@ -40,38 +40,38 @@ git commit -m "Update documentation"
 git push origin main
 ```
 
-GitHub Pages akan menerbitkan folder `docs/` dari branch `main`; tidak ada workflow atau branch deployment terpisah.
+GitHub Pages publishes the `docs/` folder from the `main` branch; there is no separate workflow or deployment branch.
 
-## Sumber materi
+## Material sources
 
-- `assets/app.js` — metadata, penjelasan, latihan, dan snippet 48 modul Beginner Track.
-- `assets/code-data.js` — 218 snapshot source code dan 92 link package Beginner Track.
-- `assets/intermediate-data.js` — 19 modul Intermediate/Advanced Track, 173 snapshot source, serta 48 link package dari folder latihan intermediate.
-- `tools/build-vitepress-content.mjs` — mengubah semua sumber materi menjadi halaman Markdown dan sidebar VitePress.
-- `site/guide/` — halaman hasil generate yang siap dicari, dinavigasi, dan di-render VitePress.
+- `assets/app.js` — metadata, explanations, exercises, and snippets for the 48 Beginner Track modules.
+- `assets/code-data.js` — 218 source code snapshots and 92 package links for the Beginner Track.
+- `assets/intermediate-data.js` — 19 Intermediate/Advanced Track modules, 173 source snapshots, and 48 package links from the intermediate exercise folder.
+- `tools/build-vitepress-content.mjs` — turns all material sources into Markdown pages and the VitePress sidebar.
+- `site/guide/` — generated pages ready to be searched, navigated, and rendered by VitePress.
 
-Jalankan ini bila metadata atau snapshot source berubah:
+Run this when metadata or source snapshots change:
 
 ```bash
 npm run docs:generate
 ```
 
-## Memuat ulang materi intermediate
+## Reloading intermediate material
 
-Snapshot Intermediate dan Advanced Track berasal dari `/home/nabil/Documents/flutter-intermediete`. Jika folder itu berubah, buat ulang snapshot lalu bangun dokumentasi:
+The Intermediate and Advanced Track snapshots come from `/home/nabil/Documents/flutter-intermediete`. If that folder changes, regenerate the snapshots, then build the documentation:
 
 ```bash
 npm run docs:import-intermediate
 npm run docs:build
 ```
 
-## Memuat ulang source dari folder latihan
+## Reloading source from the exercise folder
 
-Apabila folder modul Flutter asli tersedia, buat ulang snapshot source terlebih dahulu:
+If the original Flutter module folder is available, regenerate the source snapshots first:
 
 ```bash
 python3 tools/generate_code_data.py /path/ke/flutter_beginner_lesson
 npm run docs:build
 ```
 
-Generator menyertakan source Dart, asset data, `pubspec.yaml`, serta file konfigurasi Android/iOS/native yang relevan. Folder hasil build dan `.dart_tool` sengaja tidak dimasukkan.
+The generator includes Dart source, data assets, `pubspec.yaml`, and relevant Android/iOS/native configuration files. Build output folders and `.dart_tool` are deliberately excluded.
